@@ -11,6 +11,19 @@ Independent, unofficial ESP32 community miner for the Duino-Coin (DUCO) network.
 - **Image type:** ESP32 application-only `.bin`; bootloader and partition table are **not** included
 - **SHA-256:** `51acdc7c2d0e721ed85a0ea0f10f9faad7d5ea467a9b5a8452204cb1a5ad7a1d`
 
+## First-time setup — HashCore DUCO Wi-Fi access point (AP)
+
+1. Power on or restart the ESP32 with the firmware installed. If it has no saved DUCO account, it starts its temporary Wi-Fi setup AP. If a previously configured Wi-Fi network cannot be reached, the AP can also appear as a fallback.
+2. On your phone or computer, open Wi-Fi settings and connect to **`DUCO-HW-XXXXXXXX`**. The eight hexadecimal characters at the end are unique to your ESP32. The firmware does not set an AP password. Your device may warn **“No internet”**; choose to stay connected.
+3. The configuration page may open automatically. Otherwise, open a browser and go to **http://192.168.4.1/** (plain HTTP, not HTTPS).
+4. Choose your normal **2.4 GHz Wi-Fi network**, enter its Wi-Fi password, and fill out the additional fields: **Duino-Coin username** (your own account), **Mining key** (optional, if your DUCO account uses one), and **Rig name** (a recognisable worker name).
+5. Save/submit the portal form. The ESP32 connects to your Wi-Fi and starts mining. The temporary setup AP stops once setup succeeds. The settings are saved for later restarts.
+6. To view the miner's local status page, use **http://<ESP32-LAN-IP>/** on the same network; the device's IP is printed in the 115200-baud serial log. The health and stats endpoints are `/health` and `/metrics`.
+
+**Need to configure it again?** With the miner **already powered on and running**, hold its **BOOT** button for **3 seconds**. This clears the saved Wi-Fi and DUCO settings and restarts into the setup portal. **Do not hold BOOT while powering on**, as that can trigger ESP32 flashing/download mode.
+
+**Troubleshooting:** If the portal does not appear, disconnect mobile data/VPN if it redirects you away from the AP, stay on the `DUCO-HW-...` Wi-Fi network, and manually visit `http://192.168.4.1/`. The AP is only for setup; it is not your home Wi-Fi network.
+
 ## Flashing
 
 Use a classic ESP32 with a bootloader and partition table compatible with your firmware build. **Do not flash an application-only image at address 0x0000.**
